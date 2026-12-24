@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Disha Studio · Care team</title>
+    <link rel="stylesheet" href="/care.css" />
+    <script defer src="/passkeys.js"></script>
+    <script defer src="/care.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <strong><span class="mark">D</span> Disha <em>Studio</em></strong> <span id="who"></span
+        ><a href="/">Patient app ↗</a><button id="logout" hidden>Sign out</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="access">
+        <div>
+          <small>Care team workspace</small>
+          <h1>Review what<br />Disha says.</h1>
+          <p>
+            Test communication rules and check patient education against its source before it
+            reaches chat or voice.
+          </p>
+          <p class="muted">
+            Evaluation only. Use fictional examples and leave out patient details.
+          </p>
+        </div>
+        <article>
+          <h2>Staff sign-in</h2>
+          <button class="primary" id="login">Sign in with a passkey</button>
+          <details>
+            <summary>First sign-in or recovery</summary>
+            <label
+              >One-time invitation<input id="secret" type="password" autocomplete="off"
+            /></label>
+            <button id="enroll">Create a passkey</button>
+          </details>
+        </article>
+      </section>
+      <div role="status" aria-live="polite" id="status"></div>
+      <section id="desk" hidden>
+        <div class="top">
+          <h1 id="page"></h1>
+          <button id="refresh">Refresh</button><button id="audit">History</button
+          ><button class="primary" id="new" hidden>+ New draft</button>
+        </div>
+        <article id="history" hidden></article>
+        <section id="admin" hidden>
+          <article id="cloud-check" hidden>
+            <h2>Cloud connections</h2>
+            <p>
+              Send one test greeting to Cloudflare Workers AI. This uses a small amount of the
+              account’s allowance. It sends no patient information.
+            </p>
+            <button id="test-chat" type="button">Check AI connection</button>
+            <p id="cloud-result" role="status"></p>
+          </article>
+          <article>
+            <h2>Invite a member</h2>
+            <p>
+              Verify the person and their professional authority before issuing a role. Use a unique
+              alias without health information.
+            </p>
+            <form id="invite" class="row">
+              <label>Alias<input id="alias" required minlength="3" maxlength="40" /></label>
+              <label
+                >Role<select id="role">
+                  <option value="patient">Patient</option>
+                  <option value="clinician">Clinician · author</option>
+                  <option value="reviewer">Clinical reviewer</option>
+                  <option value="admin">Administrator</option>
+                </select></label
+              >
+              <button class="primary">Create invitation</button>
+            </form>
+            <div id="issued" hidden>
+              <p>
+                Share privately with the intended person. This invitation works once for 30 minutes.
+              </p>
+              <input aria-label="New invitation" readonly id="token" /><button id="hide">
+                Hide invitation
+              </button>
+            </div>
+          </article>
+          <article id="members"></article>
+        </section>
+        <section id="library" hidden>
+          <p id="summary"></p>
+          <div class="split">
+            <aside>
+              <input
+                type="search"
+                aria-label="Filter entries"
+                id="find"
+                placeholder="Find a title or status"
+              />
+              <div id="list"></div>
+            </aside>
+            <article id="detail"></article>
+          </div>
+        </section>
+        <dialog id="editor">
+          <form id="draft">
+            <div class="top">
+              <h2 id="editorTitle">New draft</h2>
+              <button type="button" id="cancel">Close</button>
+            </div>
+            <p>
+              Use fictional examples. Each edit creates a new version. The current version stays
+              active until the replacement is published.
+            </p>
+            <div class="duo">
+              <label
+                >Content type<select id="kind">
+                  <option value="education">Medical education</option>
+                  <option value="rule">Communication rule</option>
+                </select></label
+              >
+              <label
+                >Language<select id="language">
+                  <option value="en">English</option>
+                  <option value="hinglish">Hindi + Hinglish</option>
+                  <option value="all">Both · rules only</option>
+                </select></label
+              >
+            </div>
+            <label>Topic title<input id="title" maxlength="75" minlength="3" required /></label>
+            <div id="education">
+              <label
+                >Exact patient-facing explanation<textarea
+                  id="answer"
+                  rows="4"
+                  maxlength="650"
+                  minlength="24"
+                ></textarea>
+              </label>
+              <p>
+                General definitions and education only. Leave out treatment directions, quantities,
+                personal advice, contacts and emergency instructions.
+              </p>
+            </div>
+            <div id="rule" hidden>
+              <label>Communication action<select id="action"></select></label>
+              <blockquote id="preview"></blockquote>
+            </div>
+            <div class="duo">
+              <label
+                >Match phrases · one per line<textarea
+                  id="phrases"
+                  required
+                  rows="3"
+                  placeholder="Specific words for this topic"
+                ></textarea>
+              </label>
+              <label>Exceptions · one per line<textarea id="exclusions" rows="3"></textarea></label>
+            </div>
+            <label
+              >Example that should match<input
+                id="example"
+                maxlength="200"
+                required
+                placeholder="Use a general question for education"
+            /></label>
+            <label
+              >Similar example that must keep its original answer<input
+                id="near_miss"
+                required
+                maxlength="200"
+            /></label>
+            <div class="duo">
+              <label
+                >Source document and section<input
+                  id="source"
+                  minlength="6"
+                  maxlength="100"
+                  required
+              /></label>
+              <label>Edition or reference date<input id="edition" required maxlength="50" /></label>
+            </div>
+            <label
+              >Days valid from drafting<input
+                type="number"
+                id="days"
+                required
+                min="1"
+                max="180"
+                value="30"
+            /></label>
+            <p id="errors" role="alert"></p>
+            <button class="primary">Save draft</button>
+          </form>
+        </dialog>
+      </section>
+    </main>
+  </body>
+</html>

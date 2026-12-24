@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Disha • Your check-in</title>
+    <link rel="stylesheet" href="/patient.css" />
+    <link rel="stylesheet" href="/followups.css" />
+    <link rel="stylesheet" href="/call.css" />
+    <script defer src="/capture.js"></script>
+    <script defer src="/dashboard.js"></script>
+    <script defer src="/handsfree.js"></script>
+    <script defer src="/call.js"></script>
+    <script defer src="/passkeys.js"></script>
+    <script defer src="/patient.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to conversation</a>
+    <header class="top">
+      <div class="brand">
+        <svg viewBox="0 0 44 44" width="43" height="43" aria-hidden="true">
+          <rect width="44" height="44" rx="15" fill="#244f46" />
+          <path
+            d="M11 25c4 0 4-11 8-11s3 17 7 17 3-11 8-11"
+            fill="none"
+            stroke="#e0f7c6"
+            stroke-width="3.7"
+            stroke-linecap="round"
+          /></svg
+        ><span>Disha</span>
+      </div>
+      <div class="account">
+        <span id="who"></span><button class="quiet" id="logout" hidden>Sign out</button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section id="entry" class="welcome">
+        <div class="story">
+          <p class="eyebrow">Your voice companion</p>
+          <h1>Let’s check in.</h1>
+          <p class="lead">
+            Tell Disha what’s on your mind. You can talk things through or ask what’s in your plan.
+          </p>
+          <div class="ribbon" aria-hidden="true">
+            <svg viewBox="0 0 420 82" preserveAspectRatio="none">
+              <path
+                d="M0 45 Q30 45 43 36 T76 43 T111 44 T140 37 T161 32 T182 44 T203 26 T225 57 T246 18 T267 62 T288 34 T312 42 T343 39 T376 44 L420 44"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+              />
+            </svg>
+          </div>
+          <p class="scope">
+            Try this version with your fictional account. It isn’t a doctor or an emergency service.
+          </p>
+        </div>
+        <form id="signin" class="panel">
+          <p class="eyebrow">Private check-in</p>
+          <h2>Open your space</h2>
+          <div id="code-fields">
+            <label for="access">Access code</label
+            ><input
+              id="access"
+              type="password"
+              required
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Your private access code"
+            />
+            <p class="hint">Use the private access code you received for this account.</p>
+            <button class="primary" type="submit">Continue</button>
+          </div>
+          <div id="passkeys" hidden>
+            <button type="button" class="primary" id="pass-login">Sign in with a passkey</button>
+            <details>
+              <summary>First visit or account recovery</summary>
+              <label for="invitation">One-time invitation</label>
+              <input type="password" id="invitation" autocomplete="off" maxlength="80" />
+              <button type="button" id="pass-create">Create a passkey</button>
+              <p class="hint">
+                Use the invitation from your administrator. If you lost access, request a new
+                invitation.
+              </p>
+            </details>
+            <a href="/care.html">Staff sign-in</a>
+          </div>
+          <p id="login-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <section id="before" class="dashboard" hidden>
+        <div class="today-head">
+          <p class="eyebrow">Your day with Disha</p>
+          <h1>Today’s check-in</h1>
+          <p id="day-label" class="hint"></p>
+        </div>
+        <div class="day-grid">
+          <section class="plan-card">
+            <p class="eyebrow">On file today</p>
+            <h2>Your plan</h2>
+            <p id="plan-content">Looking for a current record…</p>
+            <details id="plan-evidence" hidden>
+              <summary>Plan source</summary>
+              <ul></ul>
+            </details>
+            <button
+              id="plan-question"
+              type="button"
+              class="quiet"
+              hidden
+              aria-expanded="false"
+              aria-controls="plan-confirm"
+            >
+              This plan doesn’t look right
+            </button>
+            <div id="plan-confirm" hidden>
+              <p>
+                Flag this version for a staff review? It will no longer be shown as your current
+                plan. This creates a local review item, not a call or medical referral.
+              </p>
+              <button type="button" class="secondary" id="plan-yes">
+                Flag this plan for review
+              </button>
+              <button type="button" class="quiet" id="plan-no">Cancel</button>
+            </div>
+            <p id="plan-update" class="hint" role="status" tabindex="-1"></p>
+          </section>
+          <section class="start-card">
+            <div class="hold" id="paused" hidden role="alert">
+              Routine coaching is paused after a safety concern. If someone needs urgent help, call
+              local emergency services now. Disha cannot make the call.
+            </div>
+            <div class="panel" id="contact-off" hidden>
+              <h2>Check-ins are off</h2>
+              <p>
+                You chose to stop check-ins. You can still view your journal. Turning check-ins back
+                on won’t restart a reminder or place a call.
+              </p>
+              <button id="resume-contact" class="secondary" type="button">
+                Allow check-ins again
+              </button>
+            </div>
+            <form id="begin" class="panel">
+              <h2>How are you doing?</h2>
+              <p class="hint">Talk about your day, ask about your plan or review your week.</p>
+              <p class="hint" id="understanding"></p>
+              <label class="check" id="cloud-choice" hidden>
+                <input type="checkbox" id="allow-workers" autocomplete="off" />
+                Allow Cloudflare Workers AI for this check-in. It can process my messages, two
+                recent chat or voice exchanges, memory field names and short recordings for
+                transcription. End the check-in to stop sharing.
+              </label>
+              <label class="check"
+                ><input type="checkbox" id="consent" required /> I agree to start this check-in
+                using my fictional account.</label
+              >
+              <details>
+                <summary>Optional sharing</summary>
+                <label class="check"
+                  ><input type="checkbox" id="allow-review" /> Allow short excerpts of eligible
+                  fictional messages to be reviewed for improving responses.</label
+                >
+              </details>
+              <button class="primary">Start check-in</button>
+            </form>
+          </section>
+        </div>
+        <p id="due" class="due" hidden></p>
+        <details class="drawer" id="personal-plan" hidden>
+          <summary>Update today’s dinner</summary>
+          <p class="hint" id="plan-version"></p>
+          <p class="hint">
+            Copy food names from your coach or app. Each source has a separate version. If they
+            disagree, check the originals before replacing a copy. Disha cannot verify the original
+            or judge suitability.
+          </p>
+          <form id="copy-plan">
+            <label for="origin">Copied from</label
+            ><select id="origin">
+              <option value="coach">Coach</option>
+              <option value="app">App</option>
+            </select>
+            <label for="foods">Food names separated by commas</label
+            ><input id="foods" required maxlength="650" autocomplete="off" />
+            <button class="secondary">Confirm dinner copy</button>
+          </form>
+        </details>
+        <section class="week" id="week" hidden aria-label="Past seven days">
+          <div>
+            <p class="eyebrow">Last 7 days</p>
+            <h2 id="week-total"></h2>
+            <p class="hint">A filled circle means you saved a note.</p>
+          </div>
+          <ol id="week-days"></ol>
+        </section>
+        <section class="mini-dashboard" aria-label="Personal check-in tools">
+          <div class="tools-head">
+            <div>
+              <p class="eyebrow">Personal notes</p>
+              <h2>Your check-in journal</h2>
+            </div>
+            <p class="hint">Optional. You can talk to Disha without saving a profile or journal.</p>
+          </div>
+          <details id="profile-fold" class="drawer">
+            <summary>My preferences</summary>
+            <p class="hint">Only save fictional preferences if you want Disha to remember them.</p>
+            <label class="check"
+              ><input id="memory" type="checkbox" /> Allow Disha to save my fictional preferences
+              and check-in notes.</label
+            ><button class="secondary" type="button" id="save-memory">Save memory choice</button>
+            <form id="onboard">
+              <label for="goal">A goal you want to work on</label
+              ><input id="goal" maxlength="90" placeholder="For example, a steadier meal routine" />
+              <label for="routine">Your usual routine</label
+              ><input id="routine" maxlength="180" /><label for="food">Food preferences</label
+              ><input id="food" maxlength="180" /><label for="activity"
+                >Activity considerations</label
+              ><input id="activity" maxlength="180" /><label for="zone">Time zone</label
+              ><input id="zone" maxlength="80" value="Asia/Kolkata" /><button class="secondary">
+                Save preferences</button
+              ><button type="button" id="device-zone" class="quiet">
+                Use this device’s time zone
+              </button>
+            </form>
+          </details>
+          <details class="drawer" id="changes-fold" hidden>
+            <summary>What Disha remembers</summary>
+            <p class="hint">
+              Only confirmed details are available in later chats and calls. See your current values
+              in My preferences. Clear a field and save to remove it and its history.
+            </p>
+            <ol id="changes" class="change-log"></ol>
+            <p class="hint" id="changes-info"></p>
+          </details>
+          <details class="drawer">
+            <summary>Log a check-in</summary>
+            <form id="entry-form">
+              <label for="entry-kind">Entry type</label
+              ><select id="entry-kind">
+                <option value="meal">Meal</option>
+                <option value="symptom">Symptom</option>
+                <option value="activity">Activity</option>
+                <option value="sleep">Sleep</option>
+                <option value="test">Test follow-up</option>
+              </select>
+              <label for="entry-note">Your note</label
+              ><textarea
+                rows="2"
+                id="entry-note"
+                maxlength="150"
+                placeholder="Use fictional details only."
+              ></textarea>
+              <p class="hint">
+                This records your own words, not a diagnosis. A symptom entry does not alert anyone.
+              </p>
+              <button class="secondary">Save journal entry</button>
+            </form>
+          </details>
+          <details class="drawer">
+            <summary>Monthly activity</summary>
+            <form id="month-form">
+              <label for="month">Month</label><input type="month" id="month" required /><button
+                class="secondary"
+              >
+                Show month
+              </button>
+            </form>
+            <p id="progress" class="hint"></p>
+            <ul id="journal-list" class="journal-list"></ul>
+          </details>
+          <details class="drawer">
+            <summary>Check-in reminder</summary>
+            <form id="schedule-form">
+              <label class="check"
+                ><input type="checkbox" id="schedule-on" />Show a reminder here when I open
+                Disha</label
+              ><label for="schedule-topic">What should we check in about?</label>
+              <select id="schedule-topic">
+                <option value="any">Anything</option>
+                <option value="sleep">Sleep</option>
+                <option value="meal">Meals</option>
+                <option value="activity">Activity</option>
+                <option value="test">Test follow-up</option>
+                <option value="symptom">How I feel</option>
+              </select>
+              <label for="schedule-time">Local time</label
+              ><input type="time" id="schedule-time" value="09:00" required /><label
+                for="schedule-zone"
+                >Time zone</label
+              ><input id="schedule-zone" maxlength="50" value="Asia/Kolkata" />
+              <p class="hint">
+                Your daily reminder appears here for one hour, until you save a matching note. No
+                calls or notifications are sent.
+              </p>
+              <button class="secondary">Save reminder</button>
+            </form>
+          </details>
+          <details class="drawer" id="service-review" hidden>
+            <summary>Service performance</summary>
+            <p class="hint">
+              Private operational counts for this pilot. These measure system behavior and cannot
+              establish medical accuracy.
+            </p>
+            <button class="secondary" type="button" id="quality-refresh">Refresh counts</button>
+            <p id="quality-status" role="status"></p>
+            <dl id="quality-values" class="quality-values"></dl>
+          </details>
+        </section>
+        <p class="scope">
+          Fictional account. Disha cannot diagnose, contact a medical team or dispatch help.
+        </p>
+      </section>
+      <section id="chat" hidden>
+        <div class="chat-head">
+          <div>
+            <p class="eyebrow">Your conversation</p>
+            <h1>Check-in with Disha</h1>
+          </div>
+          <button type="button" class="quiet" id="end">End check-in</button>
+        </div>
+        <section id="call" aria-label="Voice call" hidden>
+          <div class="call-row">
+            <div class="call-info">
+              <div class="call-title">
+                <span class="call-dot"></span><strong id="call-title">Talk to Disha</strong>
+              </div>
+              <span id="call-state" role="status"
+                >Chat or use your microphone. Speak in short turns.</span
+              >
+            </div>
+            <button id="call-next" class="secondary" type="button" hidden>Interrupt</button>
+            <button id="call-start" class="primary" type="button">Start voice call</button>
+            <button id="call-end" class="quiet" type="button" hidden>End call</button>
+          </div>
+          <div class="call-settings">
+            <label
+              >Speech language
+              <select id="call-lang">
+                <option value="hi">Hindi + Hinglish</option>
+                <option value="en">English</option>
+                <option value="auto">Detect automatically</option>
+                <option value="codemix" id="sarvam-option" disabled hidden>
+                  Hinglish · Sarvam (external, 8 sec)
+                </option>
+              </select></label
+            >
+            <label class="check"
+              ><input type="checkbox" id="call-auto" autocomplete="off" /> Auto-send clear phrases
+              (experimental)</label
+            >
+          </div>
+          <p id="call-note" class="hint">
+            Calls send short clips to this service for transcription. Check the words before
+            sending. Disha can mishear you. Keep names and medical details out. Replies play with a
+            compatible device voice.
+          </p>
+        </section>
+        <div class="columns">
+          <section class="conversation" aria-label="Conversation">
+            <div
+              id="log"
+              role="log"
+              aria-label="Messages"
+              aria-live="polite"
+              aria-relevant="additions"
+            ></div>
+            <div id="alert" class="hold" role="alert" hidden></div>
+            <div id="suggestions" class="suggestions" aria-label="Conversation starters"></div>
+            <form id="compose">
+              <label for="message">Your message</label
+              ><textarea
+                id="message"
+                rows="2"
+                autocomplete="off"
+                maxlength="1800"
+                placeholder="What would you like to talk about?"
+                required
+              ></textarea>
+              <p id="dialogue-status" class="hint" hidden></p>
+              <button type="button" class="quiet" id="local-model-check" hidden>
+                Test local model
+              </button>
+              <div id="dialogue-option" hidden>
+                <label class="check"
+                  ><input
+                    type="checkbox"
+                    id="dialogue-assist"
+                    autocomplete="off"
+                    aria-describedby="dialogue-help"
+                  />
+                  <span id="dialogue-label">Allow language help for this message only</span></label
+                >
+                <p class="hint" id="dialogue-help">
+                  An approved provider may receive a short fictional social phrase to identify its
+                  meaning. No audio, medical details or chat history are shared for this. Optional
+                  and separate from voice.
+                </p>
+              </div>
+              <div class="send-line">
+                <span id="typing" class="hint"></span
+                ><button class="primary" id="send">Send message</button>
+              </div>
+            </form>
+          </section>
+          <aside class="tools">
+            <p class="eyebrow">Voice options</p>
+            <h2>Talk instead</h2>
+            <p id="voice-status" class="hint">Checking speech availability…</p>
+            <div class="buttons">
+              <button class="secondary" type="button" id="mic" disabled>Record a message</button
+              ><button class="secondary" type="button" id="stop" hidden>Stop recording</button>
+            </div>
+            <div id="record-panel" hidden>
+              <p id="clip-label" class="hint"></p>
+              <audio id="clip" controls aria-label="Preview your voice recording"></audio>
+              <p class="hint">
+                Transcribe sends only this clip to the app’s speech service. Nothing is added to the
+                conversation until you send the words.
+              </p>
+              <div class="buttons">
+                <button class="secondary" id="transcribe">Transcribe clip</button
+                ><button class="quiet" id="discard">Discard clip</button>
+              </div>
+            </div>
+            <details id="external-tools" hidden>
+              <summary>Optional external transcription</summary>
+              <p class="hint">
+                Only if enabled for this installation: explicitly allow sending a short fictional
+                recording to Sarvam. The default in-app transcription does not send your clip to
+                Sarvam.
+              </p>
+              <button class="quiet" id="provider-consent" type="button">
+                Allow Sarvam for this check-in
+              </button>
+              <p id="provider-info" class="hint"></p>
+              <button class="secondary" id="provider-send" type="button" disabled>
+                Send previewed clip to Sarvam
+              </button>
+              <hr />
+              <h3>Hands-free conversation</h3>
+              <p class="hint">
+                Optional. While on, short clips are sent to Sarvam after you stop speaking. Only
+                simple, verified navigation phrases may be sent to Disha without another tap. Other
+                questions, including health and prices, stop the loop for review.
+              </p>
+              <button type="button" class="secondary" id="hf-start">Start hands-free</button
+              ><button type="button" class="secondary" id="hf-stop" hidden>Stop hands-free</button>
+              <p id="hf-state" class="hint" role="status"></p>
+            </details>
+            <hr />
+            <label class="check"
+              ><input id="read" type="checkbox" /> Read replies aloud on this device</label
+            >
+            <p id="read-info" class="hint">Only an installed, on-device voice may be used.</p>
+            <div class="buttons">
+              <button class="quiet" id="replay" disabled>Replay reply</button
+              ><button class="quiet" id="silence" disabled>Stop speaking</button>
+            </div>
+            <p class="boundary">
+              This check-in cannot dispatch help. If you need urgent assistance, contact a local
+              emergency service directly.
+            </p>
+          </aside>
+        </div>
+      </section>
+      <p id="notice" aria-live="polite" role="status"></p>
+    </main>
+    <footer>Disha <span>•</span> Private check-in</footer>
+  </body>
+</html>

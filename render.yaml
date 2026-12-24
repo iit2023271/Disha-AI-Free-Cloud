@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: disha-free-api
+    runtime: docker
+    dockerfilePath: ./ops/Dockerfile.free
+    dockerContext: .
+    plan: free
+    autoDeployTrigger: "off"
+    healthCheckPath: /health/awake
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DISHA_ADMIN_INVITE_HASH
+        sync: false
+      - key: DISHA_EDGE_SECRET
+        sync: false
+      - key: DISHA_PUBLIC_ORIGIN
+        sync: false
+      - key: CLOUDFLARE_ACCOUNT_ID
+        sync: false
+      - key: CLOUDFLARE_AI_TOKEN
+        sync: false

@@ -1,0 +1,16 @@
+{
+  "description": "One pre-authored fictional schedule. Each dinner is valid for one India-local date only.",
+  "dinners": [
+    ["dal", "rice"],
+    ["roti", "vegetables"],
+    ["khichdi"],
+    ["idli", "vegetables"],
+    ["rice", "vegetables"],
+    ["roti", "dal"],
+    ["khichdi", "vegetables"]
+  ],
+  "offer": {"minor_units":79900,"currency":"INR","period":"month"},
+  "exercise": {"status":"gym_listed"},
+  "allergy": {"mango":"reviewed_for_demo"},
+  "coaching": {"topic":"fictional_examples_v1"}
+}

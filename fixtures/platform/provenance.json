@@ -1,0 +1,19 @@
+{
+  "created_for": "Disha synthetic engineering tests",
+  "source": "Hand-authored fictional test data; no actual patient names, records, prices or dietary recommendations.",
+  "effective_period": "Artificial long validity window for replay, not evidence about real clinical or billing policy.",
+  "purpose": "Exercise coded meal and mock billing lookup, summary precedence and explicit import/consent isolation.",
+  "format": "Bounded FHIR-shaped test subset, not a validated FHIR server, signed medical record, Synthea dataset or real EHR connection.",
+  "files": [
+    {
+      "file": "anika.json",
+      "sha256": "bb3d2a125c13c73fdee4668e2fa2bc6fa05d06daebd10e56ee074a897bb75b96",
+      "fictional_subject": "demo-anika"
+    },
+    {
+      "file": "ravi.json",
+      "sha256": "77e8d221f20a820eb26e2a7c22fffdef10a4df4868190b9a8583c71cf2c92258",
+      "fictional_subject": "demo-ravi"
+    }
+  ]
+}

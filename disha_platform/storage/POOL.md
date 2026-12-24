@@ -1,0 +1,9 @@
+# PostgreSQL admission and connections
+
+Pooling is optional. Set `DISHA_PG_POOL_SIZE=4` and `DISHA_PG_POOL_WAIT_MS=250` to enable up to four leased/open connections per Store per worker. Size defaults to zero (connect once per transaction, including the original conformance tests); wait defaults to 250 ms. Only PostgreSQL uses these settings. Invalid PG values fail startup. Limits are 0–32 slots and 1–5000 ms.
+
+Budget fleet connections explicitly: four replicas × two ASGI workers × four slots = **32 API connections**, before background services, migrations, connections opened outside Store, and administrator/backup headroom. Size against measured database capacity, not daily user count. Using a separate pool in every HTTP handler would defeat the cap; reuse the application-level Store. The optional pool is in-process, not a load balancer, failover manager, or distributed rate limiter.
+
+When every slot is leased, extra callers wait only to the configured deadline; excess waiters are rejected immediately. The service returns a retryable 503 (`database_pool_busy`); retry with backoff and the **same event ID**. This timeout bounds **slot waiting**, not connection establishment, SQL time, or network latency. It is not a voice latency guarantee. No request is silently admitted on another tenant's connection. Idle connections are reset with PostgreSQL DISCARD ALL; failed reset discards the socket. A dead socket may cause the current request to fail, rather than retrying a write of unknown outcome.
+
+Each process must construct its own Store/pool **after fork**. An inherited pool refuses acquisition and never closes its parent's sockets; an inherited active transaction must not be used. On graceful shutdown idle clients close immediately; leased clients close on return. Protected operations recheck actor scope and credential validity on each transaction even when the database connection is reused.

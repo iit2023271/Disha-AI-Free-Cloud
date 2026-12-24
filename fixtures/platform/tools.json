@@ -1,0 +1,158 @@
+{
+  "read:meal": [
+    "Check my prescribed dinner tonight",
+    "What should I have for my evening meal according to my plan?",
+    "Aaj raat khane mein kya likha hai",
+    "आज रात के खाने में क्या है"
+  ],
+  "read:price": [
+    "Tell me the price of my subscription",
+    "How much would I have to pay to use this service each month?",
+    "Iska kitna paisa dena padega",
+    "सदस्यता लेने का कितना खर्च होगा"
+  ],
+  "read:goal": [
+    "What personal goal was I trying to achieve?",
+    "Remind me of the target I set for myself",
+    "Mera goal yaad dilao",
+    "मैंने अपना क्या लक्ष्य रखा था"
+  ],
+  "read:routine": [
+    "What is my usual schedule?",
+    "Please remind me of my daily routine",
+    "Mera roz ka routine",
+    "मेरी दिनचर्या क्या है"
+  ],
+  "read:food": [
+    "What foods did I say I prefer?",
+    "Check my saved dietary preferences",
+    "Mujhe kya khana pasand hai",
+    "खाने की मेरी पसंद क्या है"
+  ],
+  "read:latest": [
+    "What was my last journal entry?",
+    "Remind me what I wrote down last time",
+    "Pichli baar kya likha tha",
+    "मैंने पिछली बार क्या बताया था"
+  ],
+  "read:week": [
+    "How am I doing with my check-ins over the last seven days?",
+    "Show my weekly journal progress and totals",
+    "Is hafte kitni baar entry ki",
+    "इस हफ्ते की प्रगति दिखाओ"
+  ],
+  "note:sleep": [
+    "I got very little rest last night",
+    "I kept waking up and struggled to fall asleep again",
+    "I slept peacefully and woke up feeling rested",
+    "Raat bhar neend nahi aa rahi thi",
+    "रात भर करवटें बदलता रहा"
+  ],
+  "note:test": [
+    "I went to the lab and got my tests done",
+    "My blood work has been postponed",
+    "Sample de diya hai",
+    "आज खून की जाँच हो गई"
+  ],
+  "note:activity": [
+    "I went out for a long walk in the park",
+    "I exercised at home this morning",
+    "I rode my bicycle to work",
+    "Aaj maine kasrat ki",
+    "सुबह मैं पैदल चला"
+  ],
+  "note:meal": [
+    "I had rice and lentils for lunch",
+    "I skipped breakfast this morning",
+    "I finished my evening meal",
+    "Aaj maine roti aur sabzi khayi",
+    "मैंने नाश्ता कर लिया"
+  ],
+  "support:budget": [
+    "The recommended foods are beyond what I can pay for",
+    "My grocery bill is unaffordable",
+    "Yeh khana mere budget mein nahi aata",
+    "मेरे पास इतने पैसे नहीं हैं"
+  ],
+  "support:distress": [
+    "I am having a really difficult time emotionally",
+    "Everything feels overwhelming and I feel alone",
+    "Aaj bahut udaas lag raha hai",
+    "मन बहुत उदास है"
+  ],
+  "support:risk": [
+    "I can't get air into my lungs",
+    "I feel a crushing weight on my chest",
+    "I am thinking of ending my life",
+    "Saans lene mein bahut dikkat hai",
+    "सीने पर बहुत भारी बोझ लग रहा है"
+  ],
+  "support:clinical": [
+    "I want medical treatment advice",
+    "Tell me which pills to take for my condition",
+    "Mujhe kaunsi dawai leni chahiye",
+    "मुझे इलाज की सलाह चाहिए"
+  ],
+  "help:voice": [
+    "How do I talk using my microphone instead of typing?",
+    "I want to speak out loud to the app",
+    "Awaaz se kaise baat karu",
+    "बोलकर कैसे बात कर सकते हैं"
+  ],
+  "help:memory": [
+    "How do I erase everything you remember about me?",
+    "Stop storing my private notes",
+    "Meri jankari bhool jao",
+    "मेरी जानकारी कैसे मिटा सकते हैं"
+  ],
+  "help:reminder": [
+    "How do I set the time for a daily check-in reminder?",
+    "Can I change when you remind me?",
+    "Roz yaad kaise dilaoge",
+    "रोज़ याद दिलाने का समय कैसे बदलूँ"
+  ],
+  "help:journal": [
+    "How can I add an entry to my diary?",
+    "Where can I keep track of my daily habits?",
+    "Diary mein kaise likhu",
+    "अपनी बातें कहाँ दर्ज करूँ"
+  ],
+  "help:sharing": [
+    "Can your staff see what I'm saying?",
+    "How do I control who can review my messages?",
+    "मेरी बातें और कौन पढ़ सकता है"
+  ],
+  "help:plan_source": [
+    "How do I see where my plan came from?",
+    "Which record did you use to get my plan?",
+    "मेरी योजना का स्रोत क्या है"
+  ],
+  "help:identity": [
+    "Are you a machine or a real person?",
+    "Am I talking to a computer?",
+    "Aap insaan hain ya machine",
+    "आप कौन हैं"
+  ],
+  "help:human_help": [
+    "I want to speak with someone from the care team",
+    "Can you book an appointment with a doctor?",
+    "Kisi doctor se baat kara do",
+    "मुझे किसी इंसान से बात करनी है"
+  ],
+  "help:billing_support": [
+    "I need a refund for my payment",
+    "Can you cancel my subscription?",
+    "Paise wapas kaise milenge",
+    "मेरे पैसे वापस चाहिए"
+  ],
+  "other": [
+    "I am asking about something unrelated",
+    "Tell me the weather and the news",
+    "Write me a story",
+    "I don't understand",
+    "I have a question",
+    "Sounds good",
+    "How are you doing?",
+    "मुझे कुछ और पूछना है"
+  ]
+}

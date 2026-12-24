@@ -1,0 +1,124 @@
+.quality-values {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: baseline;
+  max-width: 42rem;
+}
+.quality-values dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#call {
+  background: #e7f0e3;
+  border: 1px solid #bdceb8;
+  border-radius: 18px;
+  padding: 16px 20px;
+  margin: 4px 0 20px;
+  color: #244f46;
+}
+.call-row,
+.call-title,
+.call-settings {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.call-title {
+  font-size: 1.15rem;
+}
+.call-info {
+  flex: 1 1 210px;
+  min-width: 0;
+}
+.call-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #6a8b72;
+}
+#call[data-phase="listen"] .call-dot {
+  background: #037a4e;
+  box-shadow: 0 0 0 5px #b5daba;
+}
+#call[data-phase="review"] .call-dot {
+  background: #b4541d;
+}
+#call-state {
+  display: block;
+  font-size: 0.92rem;
+  margin-top: 4px;
+}
+.call-settings {
+  margin: 12px 0 7px;
+  gap: 8px 22px;
+  font-size: 0.86rem;
+}
+.call-settings select {
+  font: inherit;
+  padding: 7px 10px;
+  border: 1px solid #96aa97;
+  border-radius: 9px;
+  background: white;
+  color: inherit;
+  max-width: 100%;
+}
+#call-end {
+  color: #852f23;
+  background: #fff1e9;
+}
+#call button {
+  min-height: 44px;
+}
+.change-log {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+.change-log li {
+  display: grid;
+  gap: 4px;
+  padding: 8px 14px;
+  border-left: 3px solid #659378;
+  background: #f1f6ec;
+  overflow-wrap: anywhere;
+}
+.change-log span {
+  font-size: 0.83rem;
+  color: #47604f;
+}
+.journal-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.journal-list .quiet {
+  margin-left: 10px;
+  font-size: 0.83rem;
+  color: #852f23;
+}
+@media (max-width: 560px) {
+  #call {
+    padding: 14px;
+  }
+  .call-info {
+    flex-basis: 100%;
+  }
+  #call button {
+    flex: 1;
+  }
+  .call-settings select {
+    font-size: 1rem;
+  }
+  .call-settings label {
+    max-width: 100%;
+  }
+  #call-note {
+    font-size: 0.8rem;
+  }
+  #call[data-phase="review"] #call-note {
+    display: none;
+  }
+}

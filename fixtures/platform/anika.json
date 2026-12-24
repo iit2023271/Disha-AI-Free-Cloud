@@ -1,0 +1,225 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "id": "bundle-anika",
+  "meta": {
+    "tag": [
+      {
+        "system": "urn:disha:fictional:marker",
+        "code": "synthetic"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "urn:disha:fictional:issuer",
+    "value": "demo-fixture-lab"
+  },
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "demo-anika"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "anika-summary-meal",
+        "status": "final",
+        "meta": {
+          "versionId": "88"
+        },
+        "subject": {
+          "reference": "Patient/demo-anika"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "urn:disha:fictional:kind",
+              "code": "meal"
+            }
+          ]
+        },
+        "extension": [
+          {
+            "url": "urn:disha:fictional:record-source",
+            "valueCode": "summary"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2020-01-01T00:00:00Z",
+          "end": "2035-01-01T00:00:00Z"
+        },
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:disha:fictional:component",
+                  "code": "item"
+                }
+              ]
+            },
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "urn:disha:fictional:value",
+                  "code": "roti"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "anika-clinic-plan-meal",
+        "status": "final",
+        "meta": {
+          "versionId": "2"
+        },
+        "subject": {
+          "reference": "Patient/demo-anika"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "urn:disha:fictional:kind",
+              "code": "meal"
+            }
+          ]
+        },
+        "extension": [
+          {
+            "url": "urn:disha:fictional:record-source",
+            "valueCode": "clinic.plan"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2020-01-01T00:00:00Z",
+          "end": "2035-01-01T00:00:00Z"
+        },
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:disha:fictional:component",
+                  "code": "item"
+                }
+              ]
+            },
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "urn:disha:fictional:value",
+                  "code": "dal"
+                }
+              ]
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:disha:fictional:component",
+                  "code": "item"
+                }
+              ]
+            },
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "urn:disha:fictional:value",
+                  "code": "rice"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "anika-billing-offer-offer",
+        "status": "final",
+        "meta": {
+          "versionId": "4"
+        },
+        "subject": {
+          "reference": "Patient/demo-anika"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "urn:disha:fictional:kind",
+              "code": "offer"
+            }
+          ]
+        },
+        "extension": [
+          {
+            "url": "urn:disha:fictional:record-source",
+            "valueCode": "billing.offer"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2020-01-01T00:00:00Z",
+          "end": "2035-01-01T00:00:00Z"
+        },
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:disha:fictional:component",
+                  "code": "minor_units"
+                }
+              ]
+            },
+            "valueInteger": 79900
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:disha:fictional:component",
+                  "code": "currency"
+                }
+              ]
+            },
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "urn:disha:fictional:value",
+                  "code": "INR"
+                }
+              ]
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "urn:disha:fictional:component",
+                  "code": "period"
+                }
+              ]
+            },
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "urn:disha:fictional:value",
+                  "code": "month"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
